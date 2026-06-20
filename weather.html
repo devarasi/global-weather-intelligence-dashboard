@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Weather Intelligence Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.glass{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.selectors{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+select{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:white;
+}
+
+.main-grid{
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:20px;
+}
+
+.current-weather{
+    text-align:center;
+}
+
+.weather-icon{
+    font-size:80px;
+    margin:15px 0;
+}
+
+.temp{
+    font-size:60px;
+    font-weight:bold;
+}
+
+.forecast{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px;
+}
+
+.day{
+    background:rgba(255,255,255,.05);
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.analytics{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.metric{
+    background:rgba(255,255,255,.05);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.metric h2{
+    margin-top:10px;
+}
+
+.rankings{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.list-card ul{
+    margin-top:10px;
+    padding-left:20px;
+}
+
+.list-card li{
+    margin:10px 0;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table td,table th{
+    border:1px solid rgba(255,255,255,.1);
+    padding:10px;
+}
+
+table th{
+    background:rgba(255,255,255,.1);
+}
+
+@media(max-width:900px){
+    .main-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🌎 Global Weather Intelligence Dashboard</h1>
+
+<div class="selectors">
+<select id="continent">
+<option>Asia</option>
+<option>Europe</option>
+<option>Africa</option>
+<option>North America</option>
+<option>South America</option>
+<option>Australia</option>
+</select>
+
+<select id="country"></select>
+
+<select id="city"></select>
+</div>
+
+<div class="main-grid">
+
+<div class="glass current-weather">
+<h2 id="cityName">Chennai</h2>
+
+<div class="weather-icon">⛅</div>
+
+<div class="temp">32°C</div>
+
+<p>Partly Cloudy</p>
+
+<br>
+
+<p>Humidity: 72%</p>
+<p>Wind: 15 km/h</p>
+<p>Visibility: 10 km</p>
+<p>Pressure: 1012 hPa</p>
+</div>
+
+<div class="glass">
+
+<h2>7 Day Forecast</h2>
+
+<br>
+
+<div class="forecast">
+<div class="day">Mon<br>☀️<br>34°</div>
+<div class="day">Tue<br>🌤️<br>33°</div>
+<div class="day">Wed<br>🌧️<br>29°</div>
+<div class="day">Thu<br>☀️<br>35°</div>
+<div class="day">Fri<br>⛅<br>32°</div>
+<div class="day">Sat<br>🌦️<br>30°</div>
+<div class="day">Sun<br>☀️<br>34°</div>
+</div>
+
+<div class="analytics">
+
+<div class="metric">
+🌡️
+<h2>32°C</h2>
+<p>Temperature</p>
+</div>
+
+<div class="metric">
+💧
+<h2>72%</h2>
+<p>Humidity</p>
+</div>
+
+<div class="metric">
+🌬️
+<h2>15</h2>
+<p>Wind km/h</p>
+</div>
+
+<div class="metric">
+☀️
+<h2>7.5</h2>
+<p>UV Index</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="rankings">
+
+<div class="glass list-card">
+<h2>🌧 Highest Rainfall Cities</h2>
+
+<ul>
+<li>Mawsynram, India</li>
+<li>Cherrapunji, India</li>
+<li>Debundscha, Cameroon</li>
+<li>Quibdó, Colombia</li>
+</ul>
+</div>
+
+<div class="glass list-card">
+<h2>🔥 Hottest Cities</h2>
+
+<ul>
+<li>Kuwait City</li>
+<li>Dubai</li>
+<li>Phoenix</li>
+<li>Riyadh</li>
+</ul>
+</div>
+
+<div class="glass list-card">
+<h2>❄ Coldest Cities</h2>
+
+<ul>
+<li>Yakutsk</li>
+<li>Vostok Station</li>
+<li>Ulaanbaatar</li>
+<li>Norilsk</li>
+</ul>
+</div>
+
+</div>
+
+<br>
+
+<div class="glass">
+<h2>🌍 Global Weather Rankings</h2>
+
+<table>
+<tr>
+<th>Category</th>
+<th>Location</th>
+</tr>
+
+<tr>
+<td>Highest Temperature</td>
+<td>Kuwait City</td>
+</tr>
+
+<tr>
+<td>Lowest Temperature</td>
+<td>Vostok Station</td>
+</tr>
+
+<tr>
+<td>Highest Rainfall</td>
+<td>Mawsynram</td>
+</tr>
+
+<tr>
+<td>Best Air Quality</td>
+<td>Reykjavik</td>
+</tr>
+
+<tr>
+<td>Strongest Wind</td>
+<td>Wellington</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+<script>
+
+const data = {
+
+Asia:{
+India:["Chennai","Mumbai","Delhi","Bangalore"],
+Japan:["Tokyo","Osaka","Kyoto"],
+China:["Beijing","Shanghai","Shenzhen"]
+},
+
+Europe:{
+Germany:["Berlin","Munich"],
+France:["Paris","Lyon"],
+UK:["London","Manchester"]
+},
+
+Africa:{
+Nigeria:["Lagos","Abuja"],
+Kenya:["Nairobi","Mombasa"]
+},
+
+"North America":{
+USA:["New York","Chicago","Los Angeles"],
+Canada:["Toronto","Vancouver"]
+},
+
+"South America":{
+Brazil:["Rio","Sao Paulo"],
+Argentina:["Buenos Aires"]
+},
+
+Australia:{
+Australia:["Sydney","Melbourne","Perth"]
+}
+
+};
+
+const continent=document.getElementById("continent");
+const country=document.getElementById("country");
+const city=document.getElementById("city");
+
+function loadCountries(){
+
+country.innerHTML="";
+
+Object.keys(data[continent.value]).forEach(c=>{
+
+let option=document.createElement("option");
+option.textContent=c;
+country.appendChild(option);
+
+});
+
+loadCities();
+
+}
+
+function loadCities(){
+
+city.innerHTML="";
+
+data[continent.value][country.value].forEach(c=>{
+
+let option=document.createElement("option");
+option.textContent=c;
+city.appendChild(option);
+
+});
+
+}
+
+continent.addEventListener("change",loadCountries);
+country.addEventListener("change",loadCities);
+
+city.addEventListener("change",()=>{
+
+document.getElementById("cityName").textContent=city.value;
+
+});
+
+loadCountries();
+
+</script>
+
+</body>
+</html>
